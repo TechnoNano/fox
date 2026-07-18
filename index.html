@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الإدارة | منصة ألعاب الأطفال</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/advanced.css">
+  
+  <!-- Icons (Boxicons) -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="brand-icon"><i class='bx bx-joystick'></i></div>
+          <span class="menu-text">لوحة الإدارة</span>
+        </div>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="menu-item active" data-view="home-manager">
+          <i class='bx bx-home menu-icon'></i>
+          <span class="menu-text">الصفحة الرئيسية</span>
+        </li>
+        <li class="menu-item" data-view="games">
+          <i class='bx bx-joystick menu-icon'></i>
+          <span class="menu-text">الألعاب</span>
+        </li>
+        <li class="menu-item" data-view="categories">
+          <i class='bx bx-folder menu-icon'></i>
+          <span class="menu-text">الأقسام</span>
+        </li>
+        <li class="menu-item" data-view="banners">
+          <i class='bx bx-image menu-icon'></i>
+          <span class="menu-text">البنرات</span>
+        </li>
+        <li class="menu-item" data-view="statistics">
+          <i class='bx bx-bar-chart-alt-2 menu-icon'></i>
+          <span class="menu-text">الإحصائيات</span>
+        </li>
+      </ul>
+
+      <div class="logout-container">
+        <li class="menu-item logout">
+          <i class='bx bx-log-out menu-icon'></i>
+          <span class="menu-text">تسجيل الخروج</span>
+        </li>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="toggle-sidebar" id="toggle-sidebar">
+            <i class='bx bx-menu'></i>
+          </button>
+          <h1 class="page-title" id="page-title">الرئيسية</h1>
+        </div>
+        
+        <div class="topbar-right">
+          <div class="search-box">
+            <i class='bx bx-search search-icon'></i>
+            <input type="text" placeholder="ابحث عن الألعاب، الأقسام...">
+          </div>
+          
+          <div class="topbar-actions">
+            <div class="admin-profile">
+              <img src="https://ui-avatars.com/api/?name=مدير+النظام&background=4F46E5&color=fff" alt="المدير" class="avatar">
+              <div class="admin-info">
+                <span class="admin-name">مدير النظام</span>
+                <span class="admin-role">مدير عام</span>
+              </div>
+              <i class='bx bx-chevron-down' style="color: var(--text-muted)"></i>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div class="page-content" id="views-container">
+        
+        <!-- Home Page Manager View -->
+        <section class="view-section active" id="view-home-manager">
+          <div class="grid-3" style="margin-bottom: 32px;">
+            <div class="card stat-card">
+              <div class="stat-icon primary"><i class='bx bx-joystick'></i></div>
+              <div class="stat-value" id="stat-total-games">0</div>
+              <div class="stat-label">إجمالي الألعاب</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon success"><i class='bx bx-category'></i></div>
+              <div class="stat-value" id="stat-total-cats">0</div>
+              <div class="stat-label">إجمالي الأقسام</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon warning"><i class='bx bx-image'></i></div>
+              <div class="stat-value" id="stat-total-banners">0</div>
+              <div class="stat-label">إجمالي البنرات</div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card" style="grid-column: span 2;">
+              <div class="card-header">
+                <h2 class="card-title">أحدث الألعاب المضافة</h2>
+                <button class="btn btn-secondary" onclick="app.navigate('games')">عرض الكل</button>
+              </div>
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>اسم اللعبة</th>
+                      <th>القسم</th>
+                      <th>الحالة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-games-tbody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">إجراءات سريعة</h2>
+              </div>
+              <div class="action-list">
+                <div class="action-item" onclick="app.games.openEditor()">
+                  <div class="action-item-icon"><i class='bx bx-plus'></i></div>
+                  <span class="action-item-text">إضافة لعبة</span>
+                </div>
+                <div class="action-item" onclick="app.categories.openEditor()">
+                  <div class="action-item-icon"><i class='bx bx-folder-plus'></i></div>
+                  <span class="action-item-text">إضافة قسم</span>
+                </div>
+                <div class="action-item" onclick="app.banners.openEditor()">
+                  <div class="action-item-icon"><i class='bx bx-image-add'></i></div>
+                  <span class="action-item-text">إضافة بنر</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Games View -->
+        <section class="view-section" id="view-games">
+          <div class="card">
+            <div class="card-header">
+              <div style="display: flex; gap: 16px;">
+                <button class="btn btn-primary" onclick="app.games.openEditor()">
+                  <i class='bx bx-plus'></i> إضافة لعبة
+                </button>
+                <select id="games-bulk-action" class="form-control" style="width: 150px; padding: 4px 8px;">
+                  <option value="">إجراء جماعي</option>
+                  <option value="delete">حذف</option>
+                  <option value="status_active">تفعيل</option>
+                  <option value="status_hidden">إخفاء</option>
+                </select>
+                <button class="btn btn-secondary" id="btn-apply-bulk">تطبيق</button>
+              </div>
+              <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <div class="search-box" style="display: block;">
+                  <i class='bx bx-search search-icon'></i>
+                  <input type="text" placeholder="ابحث عن الألعاب...">
+                </div>
+                <select id="games-filter-category" class="form-control" style="width: 200px; padding: 4px 8px;">
+                  <option value="">كل الأقسام</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="games-select-all"></th>
+                    <th class="sortable" data-sort="name">الصورة / اسم اللعبة <i class='bx bx-sort'></i></th>
+                    <th class="sortable" data-sort="category">القسم <i class='bx bx-sort'></i></th>
+                    <th class="sortable" data-sort="views">عدد المشاهدات <i class='bx bx-sort'></i></th>
+                    <th class="sortable" data-sort="status">الحالة <i class='bx bx-sort'></i></th>
+                    <th class="sortable" data-sort="date">تاريخ الإضافة <i class='bx bx-sort'></i></th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="games-table-tbody">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pagination">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Editor View -->
+        <section class="view-section" id="view-game-editor">
+          <div class="flex-between" style="margin-bottom: 24px;">
+            <button class="btn btn-secondary" onclick="app.navigate('games')">
+              <i class='bx bx-arrow-right'></i> العودة للألعاب
+            </button>
+            <div style="display: flex; gap: 12px;">
+              <button class="btn btn-secondary" id="btn-preview-game"><i class='bx bx-show'></i> معاينة</button>
+              <button class="btn btn-secondary" id="btn-save-game-another"><i class='bx bx-plus'></i> حفظ وإضافة أخرى</button>
+              <button class="btn btn-primary" id="btn-save-game"><i class='bx bx-save'></i> حفظ اللعبة</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div style="grid-column: span 2;">
+              <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header"><h2 class="card-title">المعلومات الأساسية</h2></div>
+                <input type="hidden" id="game-id">
+                <div class="form-group">
+                  <label class="form-label">اسم اللعبة</label>
+                  <input type="text" class="form-control" id="game-name" placeholder="مثال: مغامرات الرياضيات">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">الوصف</label>
+                  <textarea class="form-control" id="game-description" placeholder="وصف اللعبة..."></textarea>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">التصنيف (Main Category)</label>
+                    <select class="form-control" id="game-category">
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">حالة اللعبة (Game Status)</label>
+                    <select class="form-control" id="game-section">
+                      <option value="">-- اختر الحالة --</option>
+                      <option value="popular">🎮 الألعاب الرائجة</option>
+                      <option value="featured">⭐ الألعاب المميزة</option>
+                      <option value="new">🆕 الألعاب الجديدة</option>
+                      <option value="recommended">❤️ الألعاب الموصى بها</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">رابط اللعبة (HTML5)</label>
+                  <input type="text" class="form-control" id="game-url" placeholder="https://example.com/games/math/index.html">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card" style="margin-bottom: 24px;">
+                <div class="card-header"><h2 class="card-title">الوسائط</h2></div>
+                <div class="form-group">
+                  <label class="form-label">صورة اللعبة (Thumbnail)</label>
+                  <div class="image-uploader" id="game-image-uploader">
+                    <i class='bx bx-cloud-upload'></i>
+                    <p>انقر أو اسحب الصورة هنا</p>
+                    <p style="font-size: 12px; margin-top: 4px;">المقاس الموصى به: 512x512</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm media-picker-btn" data-target="game-thumb-base64" style="margin-top: 8px;">
+                    <i class='bx bx-image-add'></i> اختيار صورة من المكتبة
+                  </button>
+                  <input type="hidden" id="game-thumb-base64">
+                  
+                  <div style="margin-top: 16px;">
+                    <label class="form-label">أو أدخل رابط الصورة (URL)</label>
+                    <input type="url" class="form-control" id="game-thumb-url" placeholder="https://example.com/image.png">
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">الرؤية والخيارات</h2></div>
+                
+                <div class="flex-between" style="margin-bottom: 16px;">
+                  <span class="form-label" style="margin: 0;">إظهار اللعبة</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="game-status" checked>
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+
+                <div class="form-group" style="margin-top: 24px; margin-bottom: 0;">
+                  <label class="form-label">ترتيب الظهور</label>
+                  <input type="number" id="game-order" class="form-control" value="0" min="0" step="1">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category Details View -->
+        <section class="view-section" id="view-category-details">
+          <div class="flex-between" style="margin-bottom: 24px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <button class="btn-icon" onclick="app.navigate('categories')"><i class='bx bx-right-arrow-alt' style="font-size: 24px;"></i></button>
+              <h2 class="section-title" id="cat-details-title">تفاصيل القسم</h2>
+            </div>
+            <button class="btn btn-primary" onclick="app.games.openEditor()"><i class='bx bx-plus'></i> إضافة لعبة للقسم</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">ألعاب القسم</h2>
+              <p style="font-size: 14px; color: var(--text-muted); margin-top: 8px;">يمكنك إعادة ترتيب الألعاب بسحبها وإفلاتها.</p>
+            </div>
+            <div class="table-container">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th><i class='bx bx-move'></i></th>
+                    <th>اللعبة</th>
+                    <th>الحالة</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="cat-details-games-tbody" class="sortable-list">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Banners View -->
+        <section class="view-section" id="view-banners">
+          <div class="flex-between" style="margin-bottom: 24px;">
+            <h2 class="card-title">إدارة البنرات</h2>
+            <button class="btn btn-primary"><i class='bx bx-plus'></i> إضافة بنر</button>
+          </div>
+          
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">تعديل البنر</h2></div>
+              <div class="form-group">
+                <label class="form-label">صورة البنر</label>
+                <div class="image-uploader" style="padding: 20px;">
+                  <i class='bx bx-image'></i>
+                  <p>رفع صورة البنر (1200x400)</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">العنوان</label>
+                <input type="text" class="form-control" value="مهرجان الألعاب الصيفي">
+              </div>
+              <div class="form-group">
+                <label class="form-label">الوصف</label>
+                <input type="text" class="form-control" value="العب أفضل الألعاب هذا الصيف!">
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">نص الزر</label>
+                  <input type="text" class="form-control" value="العب الآن">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">رابط الزر</label>
+                  <input type="text" class="form-control" value="/games/summer">
+                </div>
+              </div>
+              <div class="flex-between">
+                <div class="form-group" style="margin: 0;">
+                  <label class="form-label">ترتيب الظهور</label>
+                  <input type="number" class="form-control" value="1" style="width: 100px;">
+                </div>
+                <div class="flex-between" style="gap: 12px;">
+                  <span class="form-label" style="margin: 0;">إظهار / إخفاء</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+              <div style="margin-top: 24px;">
+                <button class="btn btn-primary" style="width: 100%;">حفظ البنر</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">معاينة البنر</h2></div>
+              <div style="width: 100%; height: 200px; border-radius: var(--radius-md); background: var(--grad-primary); color: white; display: flex; flex-direction: column; justify-content: center; padding: 32px; position: relative; overflow: hidden;">
+                <!-- Mock image effect -->
+                <div style="position: absolute; left: -20px; top: -20px; font-size: 150px; opacity: 0.1;"><i class='bx bx-joystick'></i></div>
+                <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 8px; position: relative; z-index: 1;">مهرجان الألعاب الصيفي</h3>
+                <p style="font-size: 14px; margin-bottom: 16px; opacity: 0.9; position: relative; z-index: 1;">العب أفضل الألعاب هذا الصيف!</p>
+                <div style="position: relative; z-index: 1; align-self: flex-start;">
+                  <button class="btn btn-secondary" style="border: none; color: var(--primary);">العب الآن</button>
+                </div>
+              </div>
+              
+              <div style="margin-top: 24px;">
+                <h3 class="form-label">البنرات الحالية</h3>
+                <div class="table-container" style="margin-top: 12px;">
+                  <table>
+                    <tbody>
+                      <tr>
+                        <td><div style="width: 60px; height: 30px; background: var(--grad-primary); border-radius: 4px;"></div></td>
+                        <td>مهرجان الصيف</td>
+                        <td><span class="badge badge-success">نشط</span></td>
+                        <td>
+                          <button class="btn-icon"><i class='bx bx-edit'></i></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><div style="width: 60px; height: 30px; background: var(--grad-warning); border-radius: 4px;"></div></td>
+                        <td>أسبوع الألغاز</td>
+                        <td><span class="badge badge-secondary" style="background: #eee;">مخفي</span></td>
+                        <td>
+                          <button class="btn-icon"><i class='bx bx-edit'></i></button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories View -->
+        <section class="view-section" id="view-categories">
+          <div class="flex-between" style="margin-bottom: 24px;">
+            <div style="display: flex; gap: 16px;">
+              <div class="search-box">
+                <i class='bx bx-search search-icon'></i>
+                <input type="text" id="categories-search" placeholder="البحث في الأقسام...">
+              </div>
+              <select id="categories-bulk-action" class="form-control" style="width: 150px; padding: 4px 8px;">
+                <option value="">إجراء جماعي</option>
+                <option value="delete">حذف</option>
+                <option value="status_active">تفعيل</option>
+                <option value="status_hidden">إخفاء</option>
+              </select>
+              <button class="btn btn-secondary" id="btn-apply-bulk-categories">تطبيق</button>
+            </div>
+            <button class="btn btn-primary" id="btn-add-category"><i class='bx bx-plus'></i> إضافة قسم جديد</button>
+          </div>
+          <div class="card">
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"><input type="checkbox" id="categories-select-all"></th>
+                    <th>صورة/أيقونة القسم</th>
+                    <th>اسم القسم بالعربية</th>
+                    <th>اسم القسم بالإنجليزية</th>
+                    <th>عدد الألعاب</th>
+                    <th>ترتيب القسم</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="categories-table-tbody">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination" id="categories-pagination">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Category Editor View -->
+        <section class="view-section" id="view-category-editor">
+          <div class="flex-between" style="margin-bottom: 24px;">
+            <button class="btn btn-secondary" onclick="app.navigate('categories')">
+              <i class='bx bx-arrow-right'></i> العودة للأقسام
+            </button>
+            <div style="display: flex; gap: 12px;">
+              <button class="btn btn-primary" id="btn-save-category"><i class='bx bx-save'></i> حفظ القسم</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header"><h2 class="card-title">المعلومات الأساسية</h2></div>
+            <input type="hidden" id="category-id">
+            <div class="form-group">
+              <label class="form-label">اسم القسم بالعربية</label>
+              <input type="text" class="form-control" id="category-name-ar" placeholder="مثال: ألعاب الألغاز">
+            </div>
+            
+            <div class="flex-between" style="margin-bottom: 16px;">
+              <span class="form-label" style="margin: 0;">إظهار القسم</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="category-status" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">الوسائط</h2></div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">صورة القسم (Cover)</label>
+                <div class="image-uploader" id="category-image-uploader">
+                  <i class='bx bx-cloud-upload'></i>
+                  <p>انقر أو اسحب الصورة هنا</p>
+                </div>
+                <input type="hidden" id="category-image-base64">
+              </div>
+              <div class="form-group">
+                <label class="form-label">أيقونة القسم (Icon)</label>
+                <div class="image-uploader" id="category-icon-uploader">
+                  <i class='bx bx-cloud-upload'></i>
+                  <p>انقر أو اسحب الأيقونة هنا</p>
+                </div>
+                <input type="hidden" id="category-icon-base64">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notifications View -->
+        <section class="view-section" id="view-notifications">
+          <div class="flex-between" style="margin-bottom: 24px;">
+            <div style="display: flex; gap: 16px;">
+              <div class="search-box">
+                <i class='bx bx-search search-icon'></i>
+                <input type="text" id="notifications-search" placeholder="البحث في الإشعارات...">
+              </div>
+              <select id="notifications-bulk-action" class="form-control" style="width: 150px; padding: 4px 8px;">
+                <option value="">إجراء جماعي</option>
+                <option value="delete">حذف</option>
+              </select>
+              <button class="btn btn-secondary" id="btn-apply-bulk-notifications">تطبيق</button>
+            </div>
+            <button class="btn btn-primary" id="btn-add-notification"><i class='bx bx-plus'></i> إشعار جديد</button>
+          </div>
+
+          <div class="grid-2" id="notification-editor" style="display: none;">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title" id="notif-form-title">إرسال إشعار</h2></div>
+              <input type="hidden" id="notif-id">
+              <div class="form-group">
+                <label class="form-label">عنوان الإشعار <span style="color: var(--danger)">*</span></label>
+                <input type="text" class="form-control" id="notif-title" placeholder="مثال: لعبة جديدة متاحة!">
+                <span class="error-msg" id="err-notif-title" style="color: var(--danger); font-size: 12px; display: none;">مطلوب</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">نص الإشعار <span style="color: var(--danger)">*</span></label>
+                <textarea class="form-control" id="notif-body" placeholder="اكتب تفاصيل الإشعار..."></textarea>
+                <span class="error-msg" id="err-notif-body" style="color: var(--danger); font-size: 12px; display: none;">مطلوب</span>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">الأيقونة (اختياري)</label>
+                  <input type="text" class="form-control" id="notif-icon" placeholder="رابط صورة">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">نوع الإشعار</label>
+                  <select class="form-control" id="notif-type">
+                    <option value="general">عام</option>
+                    <option value="new_release">إصدار جديد</option>
+                    <option value="event">حدث</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">جدولة الإرسال</label>
+                <input type="datetime-local" class="form-control" id="notif-date">
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">اتركه فارغاً للحفظ كمسودة / إرسال فوري</p>
+              </div>
+              <div style="display: flex; gap: 12px; margin-top: 24px;">
+                <button class="btn btn-primary" style="flex: 1;" id="btn-save-notif"><i class='bx bx-save'></i> حفظ الإشعار</button>
+                <button class="btn btn-secondary" style="flex: 1;" id="btn-cancel-notif">إلغاء</button>
+              </div>
+            </div>
+            
+            <!-- Live Preview of Notification (Phone) -->
+            <div class="card" style="background: var(--bg-body); display: flex; align-items: center; justify-content: center; position: relative;">
+              <h3 style="position: absolute; top: 16px; right: 16px; font-size: 14px; color: var(--text-muted);">المعاينة (Push Notification)</h3>
+              <div id="notif-preview-toast" style="background: white; border-radius: 12px; padding: 16px; width: 300px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: flex; gap: 12px; opacity: 0.5; transition: opacity 0.3s;">
+                <img id="notif-preview-icon" src="https://via.placeholder.com/40" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;">
+                <div style="flex: 1; overflow: hidden;">
+                  <h4 id="notif-preview-title" style="font-size: 14px; margin: 0 0 4px 0; font-weight: 700;">عنوان الإشعار</h4>
+                  <p id="notif-preview-body" style="font-size: 12px; margin: 0; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">نص الإشعار...</p>
+                </div>
+                <div style="font-size: 10px; color: var(--text-light);">الآن</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="notifications-list-card">
+            <div class="table-container">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"><input type="checkbox" id="notifications-select-all"></th>
+                    <th>العنوان</th>
+                    <th>النوع</th>
+                    <th>التاريخ المجدول</th>
+                    <th>الحالة</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="notifications-tbody">
+                  <!-- JS Data -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistics View -->
+        <section class="view-section" id="view-statistics">
+          <div class="grid-3" style="margin-bottom: 32px;">
+            <div class="card stat-card">
+              <div class="stat-icon primary"><i class='bx bx-joystick'></i></div>
+              <div class="stat-value" id="stat-total-games-stats">0</div>
+              <div class="stat-label">إجمالي الألعاب</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon success"><i class='bx bx-category'></i></div>
+              <div class="stat-value" id="stat-total-cats-stats">0</div>
+              <div class="stat-label">إجمالي الأقسام</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-icon warning"><i class='bx bx-image'></i></div>
+              <div class="stat-value" id="stat-total-banners-stats">0</div>
+              <div class="stat-label">إجمالي البنرات</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">أحدث الألعاب المضافة</h2>
+            </div>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>اسم اللعبة</th>
+                    <th>القسم</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-games-stats-tbody">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category Editor View -->
+        <section class="view-section" id="view-category-editor">
+          <div class="flex-between" style="margin-bottom: 24px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <label class="form-label">صورة اللعبة (Thumbnail)</label>
+                <div class="media-picker-btn" data-target="game-thumb-base64" style="height: 120px; border: 1px dashed var(--border); border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted);">
+                  <i class='bx bx-image-add' style="font-size: 32px;"></i>
+                  <p style="font-size: 12px; margin-top: 8px;">انقر لاختيار صورة من المكتبة</p>
+                  <img id="game-thumb-preview" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); position: absolute; inset: 0;">
+                </div>
+                <input type="hidden" id="game-thumb-base64">
+              <button class="btn-icon" onclick="app.navigate('categories')"><i class='bx bx-right-arrow-alt' style="font-size: 24px;"></i></button>
+              <h2 class="section-title">إضافة / تعديل قسم</h2>
+            </div>
+            <button class="btn btn-primary" id="btn-save-category"><i class='bx bx-save'></i> حفظ القسم</button>
+          </div>
+          
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">المعلومات الأساسية</h2></div>
+              <input type="hidden" id="category-id">
+              
+              <div class="form-group">
+                <label class="form-label">الاسم (عربي) <span style="color: var(--danger)">*</span></label>
+                <input type="text" class="form-control" id="category-name-ar" placeholder="مثال: تعليمي">
+                <span class="error-msg" id="err-category-name-ar" style="color: var(--danger); font-size: 12px; display: none;">هذا الحقل مطلوب</span>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">الاسم (إنجليزي)</label>
+                <input type="text" class="form-control" id="category-name-en" placeholder="Example: Educational">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الأيقونة (ملف)</label>
+                <div class="media-picker-btn" data-target="category-icon-base64" style="height: 120px; border: 1px dashed var(--border); border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); position: relative;">
+                  <i class='bx bx-image-add' style="font-size: 32px;"></i>
+                  <p style="font-size: 12px; margin-top: 8px;">اختر أيقونة من المكتبة</p>
+                  <img id="category-icon-preview" style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: var(--radius-md); position: absolute; inset: 0; padding: 16px;">
+                </div>
+                <input type="hidden" id="category-icon-base64">
+              </div>
+
+              <div class="form-group" style="display: flex; align-items: center; gap: 16px; margin-top: 24px;">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="category-status" checked>
+                  <span class="slider"></span>
+                </label>
+                <span style="font-weight: 500;">تفعيل القسم</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">صورة القسم</h2></div>
+              <div class="form-group">
+                <div class="media-picker-btn" data-target="category-image-base64" style="height: 200px; border: 1px dashed var(--border); border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); position: relative;">
+                  <i class='bx bx-image-add' style="font-size: 48px;"></i>
+                  <p style="font-size: 14px; margin-top: 8px;">اختر صورة القسم من المكتبة</p>
+                  <img id="category-image-preview" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); position: absolute; inset: 0;">
+                </div>
+                <input type="hidden" id="category-image-base64">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Banners View -->
+        <section class="view-section" id="view-banners">
+          <div class="flex-between" style="margin-bottom: 24px;">
+            <div style="display: flex; gap: 16px;">
+              <div class="search-box">
+                <i class='bx bx-search search-icon'></i>
+                <input type="text" id="banners-search" placeholder="البحث في البنرات...">
+              </div>
+              <select id="banners-bulk-action" class="form-control" style="width: 150px; padding: 4px 8px;">
+                <option value="">إجراء جماعي</option>
+                <option value="delete">حذف</option>
+                <option value="status_active">تفعيل</option>
+                <option value="status_hidden">إخفاء</option>
+              </select>
+              <button class="btn btn-secondary" id="btn-apply-bulk-banners">تطبيق</button>
+            </div>
+            <button class="btn btn-primary" id="btn-add-banner"><i class='bx bx-plus'></i> إضافة بنر جديد</button>
+          </div>
+          <div class="card">
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"><input type="checkbox" id="banners-select-all"></th>
+                    <th>صورة البنر</th>
+                    <th>العنوان الرئيسي</th>
+                    <th>العنوان الفرعي</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="banners-table-tbody">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Banner Editor View -->
+        <section class="view-section" id="view-banner-editor">
+          <div class="flex-between" style="margin-bottom: 24px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <button class="btn-icon" onclick="app.navigate('banners')"><i class='bx bx-right-arrow-alt' style="font-size: 24px;"></i></button>
+              <h2 class="section-title">إضافة / تعديل بنر</h2>
+            </div>
+            <button class="btn btn-primary" id="btn-save-banner"><i class='bx bx-save'></i> حفظ البنر</button>
+          </div>
+          
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">محتوى البنر</h2></div>
+              <input type="hidden" id="banner-id">
+              
+              <div class="form-group">
+                <label class="form-label">العنوان الرئيسي <span style="color: var(--danger)">*</span></label>
+                <input type="text" class="form-control" id="banner-title" placeholder="عنوان البنر">
+                <span class="error-msg" id="err-banner-title" style="color: var(--danger); font-size: 12px; display: none;">هذا الحقل مطلوب</span>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">العنوان الفرعي</label>
+                <input type="text" class="form-control" id="banner-subtitle">
+              </div>
+
+              <div class="form-group" style="display: flex; align-items: center; gap: 16px; margin-top: 24px;">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="banner-status" checked>
+                  <span class="slider"></span>
+                </label>
+                <span style="font-weight: 500;">تفعيل البنر</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">صورة البنر</h2></div>
+              <div class="form-group">
+                <div class="image-uploader" id="banner-image-uploader-editor" style="height: 200px;">
+                  <input type="file" accept="image/*" hidden id="banner-image-input">
+                  <i class='bx bx-cloud-upload'></i>
+                  <p>اسحب وأفلت الصورة هنا أو <span>تصفح</span></p>
+                  <p style="font-size: 12px; color: var(--text-light); margin-top: 8px;">القياس المفضل: 1200x600px</p>
+                </div>
+                <button class="btn btn-secondary btn-sm media-picker-btn" data-target="banner-image-base64" style="margin-top: 8px;">
+                  <i class='bx bx-image-add'></i> اختيار صورة من المكتبة
+                </button>
+                <input type="hidden" id="banner-image-base64">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Preview Modal -->
+        <div id="game-preview-modal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+          <div class="modal-content" style="background: var(--bg-card); width: 350px; border-radius: 24px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; overflow: hidden;">
+            <button id="btn-close-preview" class="btn-icon" style="position: absolute; top: 16px; left: 16px; background: rgba(0,0,0,0.1); width: 32px; height: 32px; border-radius: 50%; z-index: 10;" onclick="document.getElementById('game-preview-modal').style.display='none'">
+              <i class='bx bx-x' style="font-size: 20px;"></i>
+            </button>
+            <div style="text-align: center; margin-bottom: 20px;">
+              <h3 style="font-size: 14px; color: var(--text-muted); font-weight: 500;">معاينة كبطاقة موبايل</h3>
+            </div>
+            
+            <div class="game-card" style="background: var(--bg-body); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-light); position: relative;">
+              <div id="preview-modal-badges" style="position: absolute; top: 12px; right: 12px; z-index: 5; display: flex; gap: 4px; flex-direction: column;">
+                <!-- Badges injected here via JS -->
+              </div>
+              <div style="width: 100%; height: 180px; position: relative;">
+                <img id="preview-modal-img" src="" style="width: 100%; height: 100%; object-fit: cover;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);"></div>
+              </div>
+              <div style="padding: 16px;">
+                <h3 id="preview-modal-title" style="font-size: 18px; font-weight: 700; margin: 0 0 8px 0; color: var(--text-main);"></h3>
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                  <span style="font-size: 12px; color: var(--primary); background: var(--primary-light); padding: 4px 8px; border-radius: 6px; font-weight: 500;" id="preview-modal-category"></span>
+                  <span style="font-size: 12px; color: var(--text-muted);" id="preview-modal-section"></span>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; border-radius: 12px; font-weight: 600;">العب الآن</button>
+              </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-light);">
+              <p id="preview-modal-description" style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px; text-align: right;"></p>
+              <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                <span style="color: var(--text-muted);">التصنيف:</span>
+                <span style="font-weight: 600;" id="preview-modal-category-2"></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px;">
+                <span style="color: var(--text-muted);">القسم:</span>
+                <span style="font-weight: 600;" id="preview-modal-section-2"></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px;">
+                <span style="color: var(--text-muted);">ترتيب الظهور:</span>
+                <span style="font-weight: 600;" id="preview-modal-order"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </main>
+  </div>
+
+
+  <script src="js/mock-data.js"></script>
+  <!-- Data & Repositories -->
+  <script src="js/core/storage.js"></script>
+  <script src="js/data/repositories.js"></script>
+  <script src="js/ui-utils.js"></script>
+  <script src="js/uploader.js"></script>
+
+  <!-- Controllers & App -->
+  <script src="js/controllers/UIManager.js"></script>
+  <script src="js/controllers/GamesManager.js"></script>
+  <script src="js/controllers/CategoriesManager.js"></script>
+  <script src="js/controllers/BannersManager.js"></script>
+  <script src="js/controllers/StatisticsManager.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
